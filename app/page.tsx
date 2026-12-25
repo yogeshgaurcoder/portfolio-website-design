@@ -1,230 +1,130 @@
 "use client"
 
-import { motion } from "framer-motion"
+import { useEffect, useState } from "react"
+import { motion, useScroll, useSpring, } from "framer-motion"
 import {
-  ArrowDown,
-  ArrowUpRight,
-  BarChart3,
-  BrainCircuit,
-  CheckCircle2,
-  Database,
-  Download,
-  ExternalLink,
-  FileSpreadsheet,
-  Github,
-  Linkedin,
-  Mail,
-  MapPin,
-  Menu,
-  Play,
-  Send,
-  Sparkles,
-  Terminal,
-  X,
-  Youtube,
-  Zap,
+  ArrowRight, ArrowUpRight, BarChart3, BrainCircuit,
+  ChevronDown, Code2, Database, Download, Github, Linkedin, Mail, Menu,
+  MousePointer2, Send, Sparkles, X, Youtube, Zap, Cloud,
+  FileSpreadsheet, Workflow, Layers3
 } from "lucide-react"
-import { useState } from "react"
 
+const nav = ["About", "Expertise", "Experience", "Projects", "Education", "Contact"]
 const skills = [
-  ["SQL", "Advanced querying & reporting", Database],
-  ["Python", "Automation & data workflows", Terminal],
-  ["Power BI", "Dashboards & storytelling", BarChart3],
-  ["Tableau", "Interactive analytics", BarChart3],
-  ["Advanced Excel", "Reporting & modeling", FileSpreadsheet],
-  ["AWS", "Athena · Glue · S3", Zap],
+  { name: "SQL & Data Analysis", detail: "Complex queries · Athena · Redshift", icon: Database, level: 94 },
+  { name: "Python Automation", detail: "Pandas · Web automation · ETL", icon: Code2, level: 88 },
+  { name: "Business Intelligence", detail: "Power BI · Tableau · KPI storytelling", icon: BarChart3, level: 91 },
+  { name: "Cloud Data", detail: "AWS S3 · Athena · data workflows", icon: Cloud, level: 83 },
+  { name: "Advanced Excel", detail: "Power Query · modelling · reporting", icon: FileSpreadsheet, level: 93 },
+  { name: "Data Quality", detail: "Validation · auditing · reliability", icon: Workflow, level: 90 },
 ]
-
 const experience = [
-  {
-    date: "11/2019 — Present",
-    role: "Senior Data Analyst",
-    company: "Clear Demand India Pvt. Ltd.",
-    note: "formerly Bungee Tech",
-    current: true,
-    points: [
-      "Optimised complex SQL queries, improving reporting efficiency by 30% and reducing query execution time.",
-      "Developed interactive Power BI dashboards, reducing manual reporting effort by 40% and improving KPI visibility.",
-      "Automated data workflows using Python, saving 10+ hours per week and minimising manual processing errors.",
-      "Processed and analysed 1M+ row datasets using AWS Athena and S3, improving query performance and accessibility.",
-      "Identified data trends that improved decision-making efficiency by 25% across business units.",
-      "Partnered with stakeholders and cross-functional teams on requirements, data governance and reporting consistency.",
-    ],
-  },
-  {
-    date: "10/2018 — 10/2019",
-    role: "MIS Executive",
-    company: "Eshopbox Ecommerce Pvt. Ltd.",
-    points: [
-      "Generated automated daily MIS reports, improving reporting efficiency by 20%.",
-      "Reduced manual effort using VLOOKUP, Pivot Tables and complex Excel formulas.",
-      "Performed data cleaning and analysis to extract actionable insights for operations teams.",
-      "Developed MIS reports highlighting key performance metrics for decision-making.",
-    ],
-  },
-  {
-    date: "12/2017 — 09/2018",
-    role: "EDP Analyst",
-    company: "Wardrogue India Pvt. Ltd.",
-    points: [
-      "Generated daily performance reports using Excel for data-driven decision-making.",
-      "Performed web data scraping and cleaning to improve data accuracy and usability.",
-      "Maintained and updated backend databases to ensure data integrity.",
-      "Supported budgeting and financial planning through data analysis.",
-    ],
-  },
-  {
-    date: "02/2017 — 10/2017",
-    role: "Data Consultant · Contractual",
-    company: "RMS Risk Management Solutions",
-    points: [
-      "Analysed, cleansed and enhanced datasets provided by reinsurance clients to meet quality standards.",
-      "Applied differentiated coding for account pricing based on occupancy codes from Schedule of Values.",
-      "Scrubbed and analysed COPE data: Construction, Occupancy, Protection and Exposure.",
-      "Developed dashboards for tracking performance against key reinsurance metrics.",
-    ],
-  },
+  { date: "NOV 2019 — PRESENT", role: "Senior Data Analyst", company: "ClearDemand India Pvt. Ltd.", note: "Previously Bungee Tech", current: true, bullets: ["Optimised complex SQL queries and reporting workflows for large retail datasets.", "Built interactive dashboards and automated recurring reporting with Python and BI tools.", "Worked across competitive pricing intelligence, assortment analytics and data quality validation.", "Processed large-scale datasets using AWS Athena and S3, partnering with cross-functional teams."] },
+  { date: "OCT 2018 — OCT 2019", role: "MIS Executive", company: "Eshopbox Ecommerce Pvt. Ltd.", bullets: ["Created recurring MIS reports and operational performance views.", "Streamlined reporting through advanced Excel, formulas and pivot tables.", "Cleaned and analysed data to support operational decisions."] },
+  { date: "DEC 2017 — SEP 2018", role: "EDP Analyst", company: "Wardrogue India Pvt. Ltd.", bullets: ["Prepared performance reports and maintained backend datasets.", "Supported web data extraction, cleaning and database accuracy."] },
+  { date: "FEB 2017 — OCT 2017", role: "Data Consultant · Contract", company: "RMS Risk Management Solutions", bullets: ["Analysed and cleansed reinsurance datasets against client quality standards.", "Worked with COPE data and reporting for reinsurance metrics."] },
 ]
-
-const education = [
-  ["Master of Business Administration (MBA)", "University of Delhi", "11/2025"],
-  ["Bachelor of Computer Applications (BCA)", "Indira Gandhi National Open University (IGNOU)", "12/2022"],
-  ["Diploma in Engineering — Information Technology", "Board of Technical Education, Delhi", "08/2016"],
-]
-
 const projects = [
-  {
-    title: "Sales Performance Dashboard",
-    description: "End-to-end Power BI dashboard tracking revenue, sales trends and KPIs across business units, reducing manual reporting turnaround time by 40%.",
-    icon: BarChart3,
-    tags: ["Power BI", "KPIs", "Reporting"],
-  },
-  {
-    title: "SQL Data Analysis & Optimisation",
-    description: "Complex multi-join analysis on large datasets to identify business trends, with query optimisation techniques reducing average execution time by 30%.",
-    icon: Database,
-    tags: ["SQL", "Query Optimisation", "Analytics"],
-  },
+  { n: "01", type: "BUSINESS INTELLIGENCE", title: "Retail Pricing Intelligence", desc: "Competitive price monitoring, product matching and validation workflows across major retail categories.", tags: ["SQL", "Python", "AWS", "Data Quality"], icon: BarChart3, color: "violet" },
+  { n: "02", type: "DATA ENGINEERING", title: "Automated Data Workflows", desc: "Python-based processing and automation to reduce repetitive effort and make large datasets easier to work with.", tags: ["Python", "Pandas", "S3", "ETL"], icon: Workflow, color: "cyan" },
+  { n: "03", type: "ANALYTICS & REPORTING", title: "Operational KPI Dashboards", desc: "Clear reporting experiences that turn operational metrics into useful, decision-ready insights.", tags: ["Power BI", "Tableau", "SQL"], icon: Layers3, color: "orange" },
+]
+const education = [
+  ["MBA", "University of Delhi", "2025"],
+  ["BCA", "Indira Gandhi National Open University", "2022"],
+  ["Diploma — Information Technology", "Board of Technical Education, Delhi", "2016"],
 ]
 
-const certifications = [
-  "Certificate of Completion in Tableau — 365 Data Science",
-  "Certificate in SQL and Excel — LinkedIn",
-]
+function Reveal({ children, delay = 0, className = "" }: { children: React.ReactNode; delay?: number; className?: string }) {
+  return <motion.div className={className} initial={{ opacity: 0, y: 34, filter: "blur(8px)" }} whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }} viewport={{ once: true, amount: 0.16 }} transition={{ duration: .75, delay, ease: [.22, 1, .36, 1] }}>{children}</motion.div>
+}
 
+function Counter({ value, label }: { value: string; label: string }) {
+  return <div className="stat"><strong>{value}</strong><span>{label}</span></div>
+}
 
 export default function Page() {
-  const [open, setOpen] = useState(false)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [active, setActive] = useState("Home")
+  const { scrollYProgress } = useScroll()
+  const scaleX = useSpring(scrollYProgress, { stiffness: 100, damping: 30, restDelta: .001 })
+  const [clock, setClock] = useState("")
+
+  useEffect(() => {
+    const update = () => setClock(new Intl.DateTimeFormat("en-IN", { timeZone: "Asia/Kolkata", hour: "2-digit", minute: "2-digit", hour12: false }).format(new Date()))
+    update()
+    const timer = window.setInterval(update, 30000)
+    const sections = ["home", "about", "expertise", "experience", "projects", "education", "contact"]
+    const observer = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) setActive(entry.target.id) }), { rootMargin: "-35% 0px -55% 0px" })
+    sections.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el) })
+    return () => { window.clearInterval(timer); observer.disconnect() }
+  }, [])
 
   const go = (id: string) => {
-    setOpen(false)
+    setMenuOpen(false)
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth" })
   }
 
   return (
     <main className="site-shell">
+      <motion.div className="scroll-progress" style={{ scaleX }} />
+      <div className="ambient ambient-one" /><div className="ambient ambient-two" />
       <div className="noise" />
-      <div className="grid-bg" />
-      <header className="nav-wrap">
+      <header className="topbar">
         <nav className="nav container">
-          <button className="brand" onClick={() => go("home")} aria-label="Home">
-            <span className="brand-mark">YG</span>
-            <span>YOGESH <span className="brand-dot">GAUR.</span></span>
-          </button>
-          <div className={`nav-links ${open ? "open" : ""}`}>
-            {[["about", "About"], ["skills", "Stack"], ["experience", "Experience"], ["projects", "Projects"], ["education", "Education"], ["contact", "Contact"]].map(([id, label]) => (
-              <button key={id} onClick={() => go(id)}>{label}</button>
-            ))}
+          <button className="brand" onClick={() => go("home")} aria-label="Back to top"><span className="brand-symbol">Y<span>G</span></span><span className="brand-name">YOGESH GAUR<span className="brand-sub">DATA · AUTOMATION · INSIGHT</span></span></button>
+          <div className={`nav-links ${menuOpen ? "is-open" : ""}`}>
+            {nav.map(item => <button key={item} className={active === item.toLowerCase() ? "active" : ""} onClick={() => go(item.toLowerCase())}>{item}</button>)}
           </div>
-          <div className="nav-actions">
-            <a className="icon-link" href="https://www.linkedin.com/in/yogeshgauryt/" target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={17}/></a>
-            <a className="resume-btn" href="/Yogesh_Gaur_Resume.pdf" download><Download size={16}/> Resume</a>
-            <button className="menu-btn" onClick={() => setOpen(!open)} aria-label="Menu">{open ? <X/> : <Menu/>}</button>
-          </div>
+          <div className="nav-right"><span className="local-time"><i /> INDIA {clock || "—"} IST</span><a className="nav-cta" href="/Yogesh_Gaur_Resume.pdf" download>RESUME <Download size={14}/></a><button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">{menuOpen ? <X/> : <Menu/>}</button></div>
         </nav>
       </header>
 
       <section id="home" className="hero container">
-        <div className="hero-copy">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} className="eyebrow">
-            <span className="pulse"/> SENIOR DATA ANALYST <span className="eyebrow-line"/> DELHI, INDIA
-          </motion.div>
-          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .08 }}>
-            DATA <span>DRIVEN.</span><br/>DECISIONS <span>SHARP.</span>
-          </motion.h1>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .2 }} className="hero-text">
-            I turn messy datasets into clear dashboards, reliable reporting and actionable business insight — with SQL, Python, Power BI, Tableau, Excel and AWS.
-          </motion.p>
-          <motion.div initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .28 }} className="hero-buttons">
-            <button className="primary-btn" onClick={() => go("experience")}>Explore my work <ArrowUpRight size={18}/></button>
-            <button className="ghost-btn" onClick={() => go("contact")}>Let's connect <Mail size={17}/></button>
-          </motion.div>
-          <div className="hero-meta"><span><CheckCircle2 size={15}/> 8+ years of experience in retail pricing & e-commerce analytics</span><span><MapPin size={15}/> New Delhi, India</span></div>
+        <div className="hero-left">
+          <motion.div className="availability" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .2 }}><span className="live-dot"/> OPEN TO MEANINGFUL DATA CHALLENGES <span className="availability-line"/></motion.div>
+          <motion.p className="hero-index" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .35 }}>PORTFOLIO / 2026 — NEW DELHI, INDIA</motion.p>
+          <motion.h1 initial={{ opacity: 0, y: 45 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .9, delay: .25, ease: [.22, 1, .36, 1] }}>Turning data<br/>into <span className="gradient-text">direction.</span></motion.h1>
+          <motion.p className="hero-description" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .55, duration: .7 }}>I’m Yogesh — a Senior Data Analyst who connects the dots between complex datasets, smart automation and decisions that move businesses forward.</motion.p>
+          <motion.div className="hero-actions" initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: .7 }}><button className="button-primary" onClick={() => go("projects")}>Explore selected work <ArrowUpRight size={17}/></button><a className="button-text" href="mailto:contactyogesh247@gmail.com">Let’s talk <ArrowRight size={16}/></a></motion.div>
+          <motion.div className="hero-foot" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: .9 }}><span><Sparkles size={14}/> 8+ YEARS IN ANALYTICS</span><span>SQL · PYTHON · AWS · BI</span></motion.div>
         </div>
 
-        <motion.div initial={{ opacity: 0, scale: .94 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: .15 }} className="hero-visual">
-          <div className="orbit orbit-a"/><div className="orbit orbit-b"/>
-          <div className="data-card">
-            <div className="window-bar"><span/><span/><span/><small>analytics.engine</small></div>
-            <div className="terminal-code"><p><i>01</i> <b>SELECT</b> insight, value</p><p><i>02</i> <b>FROM</b> business_data</p><p><i>03</i> <b>WHERE</b> quality = <em>true</em></p><p><i>04</i> <b>GROUP BY</b> decision</p><p><i>05</i> <b>ORDER BY</b> impact <em>DESC</em>;</p></div>
-            <div className="mini-chart"><div className="chart-head"><span>DATA SIGNAL</span><strong>+ INSIGHT</strong></div><div className="bars">{[35,54,42,72,61,88,78,96,82,100].map((h,i)=><span key={i} style={{height:`${h}%`}}/>)}</div></div>
-            <div className="floating-pill pill-one"><BrainCircuit size={16}/> Clean data</div>
-            <div className="floating-pill pill-two"><Zap size={16}/> Automate</div>
-          </div>
+        <motion.div className="hero-art" initial={{ opacity: 0, scale: .88, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: 1.1, delay: .35, ease: [.22, 1, .36, 1] }}>
+          <div className="art-orbit orbit-1"/><div className="art-orbit orbit-2"/><div className="art-core"><div className="core-glow"/><span className="core-label">DATA / IN</span><strong>YG<span>.</span></strong><small>INSIGHT ENGINE</small></div>
+          <motion.div className="float-card code-float" animate={{ y: [0, -10, 0], rotate: [-2, 0, -2] }} transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}><div className="float-head"><span/><span/><span/><small>query.sql</small></div><div className="code-lines"><p><i>01</i> <b>SELECT</b> clarity</p><p><i>02</i> <b>FROM</b> raw_data</p><p><i>03</i> <b>WHERE</b> value = <em>true</em></p><p><i>04</i> <b>ORDER BY</b> impact;</p></div></motion.div>
+          <motion.div className="float-card insight-float" animate={{ y: [0, 9, 0] }} transition={{ duration: 5, repeat: Infinity, ease: "easeInOut", delay: .6 }}><div className="insight-title"><span>LIVE SIGNAL</span><Zap size={14}/></div><div className="signal-bars">{[30,48,38,65,54,79,61,92,73,100,82,94].map((h,i)=><i key={i} style={{height: `${h}%`}} />)}</div><small>FROM DATA TO DECISIONS</small></motion.div>
+          <div className="float-chip chip-a"><Database size={14}/> STRUCTURE</div><div className="float-chip chip-b"><BrainCircuit size={14}/> INSIGHT</div>
+          <div className="art-caption">FIG 01. / THE ANALYTICS MINDSET</div>
         </motion.div>
-        <button className="scroll-cue" onClick={() => go("about")}><span>SCROLL TO DISCOVER</span><ArrowDown size={16}/></button>
+        <button className="scroll-hint" onClick={() => go("about")}><span>SCROLL TO EXPLORE</span><ChevronDown size={16}/></button>
       </section>
 
-      <section className="marquee"><div>{["SQL", "PYTHON", "POWER BI", "TABLEAU", "EXCEL", "AWS", "DATA ANALYSIS", "AUTOMATION"].map((x,i)=><span key={i}>{x} <b>✦</b></span>)}</div></section>
+      <div className="ticker"><div className="ticker-track">{[0,1].map(k=><div className="ticker-set" key={k}>{["SQL","PYTHON","AWS","POWER BI","TABLEAU","DATA QUALITY","AUTOMATION","ANALYTICS"].map(x=><span key={x+k}>{x}<b>✳</b></span>)}</div>)}</div></div>
 
-      <section id="about" className="section container">
-        <div className="section-kicker">01 / PROFILE</div>
-        <div className="about-grid">
-          <div><h2>ANALYTICS WITH<br/><span>INTENT.</span></h2></div>
-          <div className="about-copy"><p className="lead">Highly skilled in data analysis, statistical techniques, visualization and database management — focused on making information useful.</p><p>My work spans data collection, cleaning, validation, reporting and visualization. I enjoy building methodical processes that keep data accurate, explain complex datasets simply, and help stakeholders make better decisions.</p><div className="quote"><Sparkles size={18}/><span>“Reliable data. Clear story. Better decision.”</span></div></div>
-        </div>
+      <section id="about" className="section container about-section">
+        <Reveal><div className="eyebrow-section"><span>01</span> / THE PERSON BEHIND THE DATA</div></Reveal>
+        <div className="about-layout"><Reveal className="about-heading"><h2>Curious by<br/>nature. <span>Precise</span><br/>by practice.</h2></Reveal><Reveal delay={.12} className="about-body"><p className="large-copy">Good analysis is not just about finding an answer. It’s about asking a better question.</p><p>My work sits at the intersection of retail intelligence, data quality, reporting and automation. I enjoy taking complicated, messy information and shaping it into something teams can trust, understand and act on.</p><div className="about-tags"><span>RETAIL ANALYTICS</span><span>DATA VALIDATION</span><span>PROCESS AUTOMATION</span></div></Reveal></div>
+        <Reveal className="stats-row"><Counter value="8+" label="Years of experience"/><Counter value="1M+" label="Rows worked with"/><Counter value="6+" label="Core technologies"/><Counter value="∞" label="Curiosity to learn"/></Reveal>
       </section>
 
-      <section id="skills" className="section section-dark">
-        <div className="container"><div className="section-kicker">02 / TOOLKIT</div><div className="section-title-row"><h2>THE <span>STACK</span></h2><p>Tools I use to move from raw data → trusted insight.</p></div>
-          <div className="skill-grid">{skills.map(([name, desc, Icon], i) => { const C = Icon as any; return <motion.div whileHover={{ y:-7 }} transition={{duration:.2}} className="skill-card" key={name as string}><div className="skill-top"><span>0{i+1}</span><C size={22}/></div><h3>{name as string}</h3><p>{desc as string}</p><div className="skill-line"><span/></div></motion.div>})}</div>
-        </div>
+      <section id="expertise" className="section expertise-section"><div className="container"><Reveal><div className="eyebrow-section"><span>02</span> / WHAT I BRING</div><div className="section-heading"><h2>Tools are useful.<br/><span>Outcomes matter.</span></h2><p>A practical toolkit for moving from raw information to reliable business intelligence.</p></div></Reveal>
+        <div className="expertise-grid">{skills.map((s,i)=>{const Icon=s.icon;return <Reveal key={s.name} delay={i*.07}><motion.article className="expertise-card" whileHover={{ y: -7, borderColor: "rgba(156,132,255,.5)" }} transition={{ type: "spring", stiffness: 260, damping: 20 }}><div className="expertise-top"><span>0{i+1} / CAPABILITY</span><Icon size={20}/></div><h3>{s.name}</h3><p>{s.detail}</p><div className="skill-track"><motion.i initial={{width:0}} whileInView={{width:`${s.level}%`}} viewport={{once:true}} transition={{duration:1.2,delay:.2+i*.08,ease:"easeOut"}}/></div></motion.article></Reveal>})}</div>
+      </div></section>
+
+      <section id="experience" className="section container experience-section"><Reveal><div className="eyebrow-section"><span>03</span> / THE JOURNEY</div><div className="section-heading"><h2>Experience that<br/><span>keeps compounding.</span></h2><p>From operational reporting to large-scale analytics and automation.</p></div></Reveal>
+        <div className="timeline">{experience.map((job,i)=><Reveal key={job.company} delay={i*.08}><article className="timeline-item"><div className="timeline-date">{job.date}</div><div className="timeline-marker"><i/></div><div className="timeline-content"><div className="role-line"><h3>{job.role}</h3>{job.current&&<span className="current-tag"><i/> CURRENT</span>}</div><h4>{job.company}</h4>{job.note&&<small>{job.note}</small>}<ul>{job.bullets.map(b=><li key={b}>{b}</li>)}</ul></div></article></Reveal>)}</div>
       </section>
 
-      <section id="experience" className="section container">
-        <div className="section-kicker">03 / CAREER</div><div className="section-title-row"><h2>EXPERIENCE <span>IN MOTION</span></h2><p>A progression from operational reporting to senior-level analytics, automation and visualization.</p></div>
-        <div className="timeline">{experience.map((job,i)=><motion.article initial={{opacity:0,x:-15}} whileInView={{opacity:1,x:0}} viewport={{once:true,amount:.2}} transition={{delay:i*.05}} className="job" key={job.role}><div className="job-marker"><span>{String(i+1).padStart(2,"0")}</span></div><div className="job-main"><div className="job-head"><div><span className="job-date">{job.date}</span><h3>{job.role}</h3><p>{job.company}{job.note ? ` · ${job.note}` : ""}</p></div>{job.current && <span className="current">CURRENT</span>}</div><ul>{job.points.map(p=><li key={p}><CheckCircle2 size={15}/>{p}</li>)}</ul></div></motion.article>)}</div>
-      </section>
+      <section id="projects" className="section projects-section"><div className="container"><Reveal><div className="eyebrow-section"><span>04</span> / SELECTED WORK</div><div className="section-heading"><h2>Ideas into<br/><span>working systems.</span></h2><p>A snapshot of the problem spaces I work in. Details can be discussed in context.</p></div></Reveal>
+        <div className="project-grid">{projects.map((p,i)=>{const Icon=p.icon;return <Reveal key={p.n} delay={i*.1}><motion.article className={`project-card ${p.color}`} whileHover={{ y:-9, rotateX:2, rotateY:-2 }} transition={{type:"spring",stiffness:220,damping:18}}><div className="project-card-top"><span>CASE STUDY / {p.n}</span><Icon size={22}/></div><div className="project-visual"><div className="visual-grid"/><div className="visual-orb"/><div className="visual-bars">{[32,54,43,76,61,91,70].map((h,j)=><i key={j} style={{height:`${h}%`}}/>)}</div><span>{p.type}</span></div><div className="project-copy"><h3>{p.title}</h3><p>{p.desc}</p><div className="project-tags">{p.tags.map(t=><span key={t}>{t}</span>)}</div></div><div className="project-bottom"><span>YOGESH GAUR / PORTFOLIO</span><ArrowUpRight size={17}/></div></motion.article></Reveal>})}</div>
+      </div></section>
 
-      <section className="impact section-dark"><div className="container"><div className="impact-grid"><div><div className="section-kicker">04 / WHAT I DO</div><h2>FROM DATA<br/><span>TO CLARITY.</span></h2></div><div className="impact-list">{[["01","Analyze","Find patterns, trends and the signal inside complex datasets."],["02","Visualize","Build dashboards, charts and reports people can actually use."],["03","Validate","Protect data quality through cleansing, checks and reliable processes."],["04","Automate","Use Python and repeatable workflows to reduce manual effort."]].map(x=><div className="impact-item" key={x[0]}><span>{x[0]}</span><div><h3>{x[1]}</h3><p>{x[2]}</p></div><ArrowUpRight size={18}/></div>)}</div></div></div></section>
+      <section id="education" className="section container education-section"><Reveal><div className="eyebrow-section"><span>05</span> / FOUNDATIONS</div><div className="section-heading"><h2>Learning is a<br/><span>long game.</span></h2><p>Business perspective backed by a foundation in computer applications and IT.</p></div></Reveal><div className="education-list">{education.map((e,i)=><Reveal key={e[0]} delay={i*.08}><div className="education-item"><span>0{i+1}</span><div><h3>{e[0]}</h3><p>{e[1]}</p></div><strong>{e[2]}</strong><ArrowUpRight size={18}/></div></Reveal>)}</div><Reveal><div className="certification"><Sparkles size={18}/><div><small>CONTINUOUS LEARNING</small><p>Tableau · 365 Data Science &nbsp; / &nbsp; SQL and Excel · LinkedIn</p></div></div></Reveal></section>
 
-      <section id="projects" className="section section-dark"><div className="container"><div className="section-kicker">05 / KEY PROJECTS</div><div className="section-title-row"><h2>SELECTED <span>WORK.</span></h2><p>Projects highlighted directly from my latest professional resume.</p></div><div className="skill-grid project-grid">{projects.map((project,i)=>{const C=project.icon;return <motion.article whileHover={{y:-7}} className="skill-card project-card" key={project.title}><div className="skill-top"><span>0{i+1}</span><C size={22}/></div><h3>{project.title}</h3><p>{project.description}</p><div className="project-tags">{project.tags.map(tag=><span key={tag}>{tag}</span>)}</div></motion.article>})}</div></div></section>
+      <section id="contact" className="contact-section"><div className="container contact-wrap"><Reveal><div className="eyebrow-section"><span>06</span> / YOUR MOVE</div><h2>Have a good<br/>problem? <span>Let’s solve it.</span></h2><p className="contact-lead">If you’re building something with data, improving a process or looking for a thoughtful analytics partner — I’d love to hear from you.</p><a className="contact-email" href="mailto:contactyogesh247@gmail.com">contactyogesh247@gmail.com <ArrowUpRight/></a></Reveal><Reveal delay={.15} className="contact-side"><div className="contact-orbit"><div><Send size={28}/></div></div><span>BASED IN NEW DELHI, INDIA</span><div className="social-links"><a href="https://www.linkedin.com/in/yogeshgauryt/" target="_blank" rel="noreferrer"><Linkedin/> LINKEDIN <ArrowUpRight/></a><a href="https://github.com/yogeshgaurcoder" target="_blank" rel="noreferrer"><Github/> GITHUB <ArrowUpRight/></a><a href="https://www.youtube.com/@YogeshTutorials" target="_blank" rel="noreferrer"><Youtube/> YOUTUBE <ArrowUpRight/></a></div></Reveal></div></section>
 
-      <section id="education" className="section container"><div className="section-kicker">06 / EDUCATION</div><div className="education-grid"><div><h2>BUILT ON<br/><span>FOUNDATION.</span></h2><p>Formal education in business administration, computer applications and information technology, backed by hands-on analytics experience.</p></div><div className="edu-list">{education.map((e,i)=><div className="edu-card" key={e[0]}><span>0{i+1}</span><div><h3>{e[0]}</h3><p>{e[1]}</p></div><strong>{e[2]}</strong></div>)}<div className="cert-box"><div className="cert-icon"><Sparkles/></div><div><small>CERTIFICATIONS</small>{certifications.map(c=><p key={c}><CheckCircle2 size={14}/>{c}</p>)}</div></div></div></div></section>
-
-      <section className="section container"><div className="section-kicker">07 / INTERNSHIP</div><div className="internship-card"><div><span>CONCOR · GOVT. OF INDIA ENTERPRISE</span><h2>Database Management Systems</h2><p>4-Month Internship · Container Corporation of India Ltd. (CONCOR), New Delhi</p></div><Database size={28}/></div></section>
-
-      <section id="contact" className="contact-section"><div className="container contact-inner"><div><div className="section-kicker">06 / CONTACT</div><h2>LET'S BUILD<br/><span>SOMETHING USEFUL.</span></h2><p>Open to conversations around data analytics, reporting, business intelligence and automation.</p></div><div className="contact-card"><a href="mailto:contactyogesh247@gmail.com"><span><Mail size={19}/></span><div><small>EMAIL</small><strong>contactyogesh247@gmail.com</strong></div><ArrowUpRight/></a><a href="tel:+918800279561"><span><Send size={19}/></span><div><small>PHONE</small><strong>+91 8800279561</strong></div><ArrowUpRight/></a><a href="https://www.linkedin.com/in/yogeshgauryt/" target="_blank" rel="noreferrer"><span><Linkedin size={19}/></span><div><small>LINKEDIN</small><strong>linkedin.com/in/yogeshgauryt</strong></div><ArrowUpRight/></a><a href="https://www.youtube.com/yogeshtutorials" target="_blank" rel="noreferrer"><span><Youtube size={19}/></span><div><small>YOUTUBE</small><strong>youtube.com/@YogeshTutorials</strong></div><ArrowUpRight/></a></div></div></section>
-
-      <footer className="site-footer">
-  <div className="container footer-row">
-
-    <div className="footer-brand">
-      <span className="brand-mark">YG</span>
-      <strong>YOGESH GAUR</strong>
-    </div>
-
-    <div className="footer-copy">
-      © 2026 <span>Yogesh Gaur</span>. All Rights Reserved.
-    </div>
-
-    <div className="footer-location">
-      <MapPin size={17} />
-      <span>New Delhi, India</span>
-    </div>
-
-  </div>
-</footer>
+      <footer className="footer container"><a className="footer-logo" href="#home">YG<span>.</span></a><p>Designed with curiosity. Built with intent.</p><span>© 2026 YOGESH GAUR</span><button onClick={() => go("home")}><MousePointer2 size={14}/> BACK TO TOP</button></footer>
     </main>
   )
 }
